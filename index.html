@@ -435,6 +435,17 @@ body:not(.en) .en-block{display:none}
         </select>
       </div>
       <div class="field">
+        <div class="flabel"><span class="zh">▪ 是否開車</span><span class="en">▪ DRIVING?</span></div>
+        <select class="fi" id="byCar" data-zh="請選擇" data-en="Please select" required>
+          <option value="" disabled selected>請選擇</option>
+          <option value="是" data-zh="是" data-en="Yes">是</option>
+          <option value="否" data-zh="否" data-en="No">否</option>
+        </select>
+        <div id="byCarMsg" style="display:none;margin-top:8px;background:#fffbf0;border:1.5px solid #d7a52d;border-radius:8px;padding:9px 12px;font-size:13px;color:#a07820;line-height:1.6">
+          <span class="zh">「停車建議」在下一頁，登記完成就能看到</span><span class="en">Parking info is on the next page after check-in.</span>
+        </div>
+      </div>
+      <div class="field">
         <div class="flabel"><span class="zh">▪ 訂房來源</span><span class="en">▪ BOOKED VIA</span></div>
         <div class="src-grid">
           <div class="src"><input type="radio" name="src" id="s1" value="direct" required><label for="s1"><span class="src-ic">🏠</span><span class="zh">官網直訂</span><span class="en">Direct</span></label></div>
@@ -689,6 +700,7 @@ document.getElementById('checkinForm').addEventListener('submit', e => {
       id:      formInputs.querySelectorAll('input[type="text"]')[1]?.value || "",
       payment: paymentLabel,
       arrival: document.getElementById('arrivalTime').value || "",
+      car:     document.getElementById('byCar').value || "",
     });
     fetch(SHEET_URL + "?" + sheetParams.toString())
       .catch(() => {}); // 靜默失敗，不影響客人登記流程
@@ -1082,5 +1094,10 @@ function toggleLang() {
   })();
   </script>
 </div>
+<script>
+document.getElementById('byCar').addEventListener('change',function(){
+  document.getElementById('byCarMsg').style.display=this.value==='是'?'block':'none';
+});
+</script>
 </body>
 </html>
